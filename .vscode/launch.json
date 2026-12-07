@@ -3,15 +3,15 @@
   "configurations": [
     {
       "name": "RimCities",
-      "type": "clr",
+      "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "Build DLL",
       "args": [],
-      "program": "../../RimWorldWin64.exe",
-      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}\\..\\..\\RimWorld.exe",
+      "cwd": "${workspaceFolder}\\..\\..",
       "console": "internalConsole",
       "internalConsoleOptions": "neverOpen",
-      "stopAtEntry": true
+      "stopAtEntry": false
     }
   ]
 }

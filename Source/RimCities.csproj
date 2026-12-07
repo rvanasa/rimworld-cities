@@ -1,102 +1,105 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D7D21B4A-1DA7-41D8-B202-C58CA8FA62AA}</ProjectGuid>
+    <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Cities</RootNamespace>
     <AssemblyName>RimCities</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' or '$(Configuration)|$(Platform)' == 'Debug -quicktest|AnyCPU' ">
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(Configuration)' == 'Debug -quicktest'">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>..\1.7\Assemblies\</OutputPath>
-    <DefineConstants>
-    </DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>..\..\RimCities\1.7\Assemblies\</OutputPath>
-    <DefineConstants>
-    </DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
+    <ReleaseModDir>$(MSBuildProjectDirectory)\..\..\RimCities</ReleaseModDir>
+    <OutputPath>$(ReleaseModDir)\1.7\Assemblies\</OutputPath>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="0Harmony, Version=2.3.3.0">
-      <HintPath>..\1.7\Assemblies\0Harmony.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" />
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <HintPath>..\..\..\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>..\..\..\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
-      <HintPath>..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+    <Reference Include="UnityStubs">
+      <HintPath>..\..\..\UnityStubs.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <None Include="..\About\**" />
+    <Reference Include="Waylith">
+      <HintPath>..\..\..\Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="**\*.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-  </PropertyGroup>
+
   <PropertyGroup>
     <StartAction>Program</StartAction>
     <StartProgram>$(SolutionDir)..\..\RimWorldWin64.exe</StartProgram>
   </PropertyGroup>
- <PropertyGroup>
-   <!-- <StartArguments>-quicktest</StartArguments> -->
- </PropertyGroup>
-  <PropertyGroup>
-    <PreBuildEvent>
-      del /S /Q "$(ProjectDir)..\..\RimCities"
-      rmdir /S /Q "$(ProjectDir)..\..\RimCities"
-    </PreBuildEvent>
-    <PostBuildEvent>
-      IF /I "$(ConfigurationName)" == "Release"; echo F|xcopy "$(ProjectDir)..\About\Preview.png" "$(TargetDir)..\..\About\Preview.png" /S /C /Y /K /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; echo F|xcopy "$(ProjectDir)..\About\PublishedFileId.txt" "$(TargetDir)..\..\About\PublishedFileId.txt" /S /C /Y /K /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\About" "$(TargetDir)..\..\About" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\About\About-Release.xml" "$(TargetDir)..\..\About\About.xml" /S /C /Y /K /I /Q
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\Patches" "$(TargetDir)..\..\Patches" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\Languages" "$(TargetDir)..\..\Languages" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\Sounds" "$(TargetDir)..\..\Sounds" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\Textures" "$(TargetDir)..\..\Textures" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.0" "$(TargetDir)..\..\1.0" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.1" "$(TargetDir)..\..\1.1" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.2" "$(TargetDir)..\..\1.2" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.3" "$(TargetDir)..\..\1.3" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.4" "$(TargetDir)..\..\1.4" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.5" "$(TargetDir)..\..\1.5" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.6" "$(TargetDir)..\..\1.6" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; xcopy "$(ProjectDir)..\1.7" "$(TargetDir)..\..\1.7" /S /C /Y /K /I /Q /D
-      IF /I "$(ConfigurationName)" == "Release"; IF EXIST "$(ProjectDir)..\LICENSE"; copy "$(ProjectDir)..\LICENSE" "$(TargetDir)..\..\LICENSE" /Y
-    </PostBuildEvent>
-  </PropertyGroup>
+
+  <ItemGroup>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\About\**\*">
+      <PackagePath>About\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\Patches\**\*">
+      <PackagePath>Patches\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\Languages\**\*">
+      <PackagePath>Languages\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\Sounds\**\*">
+      <PackagePath>Sounds\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\Textures\**\*">
+      <PackagePath>Textures\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.0\**\*">
+      <PackagePath>1.0\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.1\**\*">
+      <PackagePath>1.1\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.2\**\*">
+      <PackagePath>1.2\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.3\**\*">
+      <PackagePath>1.3\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.4\**\*">
+      <PackagePath>1.4\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.5\**\*">
+      <PackagePath>1.5\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.6\**\*">
+      <PackagePath>1.6\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+    <ReleasePackageFile Include="$(MSBuildProjectDirectory)\..\1.7\**\*"
+                        Exclude="$(MSBuildProjectDirectory)\..\1.7\Assemblies\**\*">
+      <PackagePath>1.7\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+    </ReleasePackageFile>
+  </ItemGroup>
+
+  <Target Name="PackageRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <MakeDir Directories="$(ReleaseModDir)" />
+    <Copy SourceFiles="@(ReleasePackageFile)"
+          DestinationFiles="@(ReleasePackageFile->'$(ReleaseModDir)\%(PackagePath)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\About\About-Release.xml"
+          DestinationFiles="$(ReleaseModDir)\About\About.xml" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\LICENSE"
+          DestinationFiles="$(ReleaseModDir)\LICENSE"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\LICENSE')" />
+  </Target>
 </Project>

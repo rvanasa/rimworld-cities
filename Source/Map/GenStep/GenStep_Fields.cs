@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using RimWorld;
 using Verse;
 
@@ -17,7 +17,7 @@ namespace Cities {
 
             // Growth and age follow the rules from `RimWorld.BaseGen.SymbolResolver_CultivatedPlants.Resolve`.
             float growth = Rand.Range(0.2f, 1f);
-            int age = plantDef.plant.LimitedLifespan ? Rand.Range(0, Mathf.Max(plantDef.plant.LifespanTicks - 2500, 0)) : -1;
+            int age = plantDef.plant.LimitedLifespan ? Rand.Range(0, Math.Max(plantDef.plant.LifespanTicks - 2500, 0)) : -1;
 
             foreach (var pos in s.bounds.Cells) {
                 if (s.Chance(density) && pos.GetFirstThing<Thing>(s.map) == null && GenSpawn.Spawn(plantDef, pos, s.map) is Plant plant) {

@@ -8,7 +8,14 @@
         "kind": "build",
         "isDefault": true
       },
-      "command": ".vscode\\build.bat"
+      "command": "dotnet",
+      "args": [
+        "build",
+        "Source\\RimCities.csproj",
+        "--configuration",
+        "Release"
+      ],
+      "problemMatcher": "$msCompile"
     }
   ]
 }
