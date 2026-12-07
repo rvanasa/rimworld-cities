@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  
+  <WorldObjectDef Name="CityCommon" ParentName="Settlement" Abstract="True">
+    <worldObjectClass>Cities.City</worldObjectClass>
+    <expandingIconTexture>World/WorldObjects/City</expandingIconTexture>
+  </WorldObjectDef>
+  
+  <WorldObjectDef ParentName="CityCommon">
+    <defName>City_Faction</defName>
+    <label>city</label>
+    <description>A large-scale, highly advanced settlement.</description>
+    <mapGenerator>City_Faction</mapGenerator>
+  </WorldObjectDef>
+	
+  <WorldObjectDef ParentName="CityCommon">
+    <defName>City_Abandoned</defName>
+    <label>abandoned city</label>
+    <description>The ruins of a once-great civilization.</description>
+    <mapGenerator>City_Abandoned</mapGenerator>
+    <expandingIconTexture>World/WorldObjects/City_Abandoned</expandingIconTexture>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="CityCommon">
+    <defName>City_Ghost</defName>
+    <label>ghost city</label>
+    <description>A mysteriously empty settlement.</description>
+    <mapGenerator>City_Ghost</mapGenerator>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="CityCommon">
+    <defName>City_Citadel</defName>
+    <worldObjectClass>Cities.Citadel</worldObjectClass>
+    <label>citadel</label>
+    <description>The shining capital city of this planet.</description>
+    <mapGenerator>City_Citadel</mapGenerator>
+    <expandingIconTexture>World/WorldObjects/City_Citadel</expandingIconTexture>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="CityCommon">
+    <defName>City_Compromised</defName>
+    <label>compromised city</label>
+    <description>A dangerous, lawless, gang-controlled city.</description>
+    <mapGenerator>City_Compromised</mapGenerator>
+    <expandingIconTexture>World/WorldObjects/City_Abandoned</expandingIconTexture>
+  </WorldObjectDef>
+  
+</Defs>
